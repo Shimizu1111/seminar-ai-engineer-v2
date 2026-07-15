@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>初心者のためのClaudeCodeセットアップセミナー</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+JP:wght@500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+
+    <style>
+      :root {
+        --primary: var(--sumi);
+        --accent: var(--sumi);
+        --gray: rgba(255, 255, 255, 0.56);
+        --dark: var(--ink);
+        --text-muted: var(--muted);
+      }
+
+      .hero-blue-panel {
+        display: none;
+      }
+
+      .content,
+      .reveal-content,
+      .quote-content,
+      .section-content,
+      .cta-content,
+      .qr-content,
+      .hero-content,
+      .checklist-content,
+      .testimonial-content,
+      .profile-content,
+      .emphasis-content {
+        width: 100%;
+      }
+
+      .content,
+      .reveal-content,
+      .quote-content,
+      .cta-content,
+      .qr-content,
+      .hero-content,
+      .checklist-content,
+      .testimonial-content,
+      .profile-content,
+      .emphasis-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 24px;
+        height: 100%;
+      }
+
+      .slide-main > .eyebrow {
+        margin: 0 0 -4px;
+      }
+
+      .content h2,
+      .checklist-content h2,
+      .emphasis-content h2,
+      .qr-content h2,
+      .profile-text h2,
+      .section-content h2,
+      .agenda-header h2,
+      .cta-content h2 {
+        margin: 0;
+        font-size: 56px;
+        font-weight: 900;
+        line-height: 1.5;
+        letter-spacing: -0.02em;
+      }
+
+      .hero-content {
+        padding: 160px 80px 128px;
+      }
+
+      .hero-content h1,
+      .hero-title {
+        margin: 0;
+        font-size: 80px;
+        font-weight: 900;
+        line-height: 1.5;
+        letter-spacing: -0.02em;
+      }
+
+      .lead,
+      .cover-kicker,
+      .hero-kicker,
+      .hero-speaker-sub,
+      .attribution,
+      .section-number,
+      .num,
+      .badge,
+      .plan-name,
+      .note,
+      .original,
+      .discount,
+      .testimonial-badge,
+      .tag-label,
+      .stat-num,
+      .amount small {
+        margin: 0;
+      }
+
+      .cover-kicker,
+      .lead,
+      .hero-kicker,
+      .hero-speaker-sub,
+      .section-number,
+      .testimonial-badge,
+      .tag-label,
+      .note,
+      .original,
+      .plan-name,
+      .badge {
+        font-size: 20px;
+        line-height: 1.8;
+      }
+
+      .reveal-content,
+      .quote-content,
+      .cta-content,
+      .qr-content {
+        align-items: center;
+        text-align: center;
+      }
+
+      .reveal-main,
+      .quote-content blockquote,
+      .cta-content h2 {
+        margin: 0;
+        font-size: 72px;
+        font-weight: 900;
+        line-height: 1.55;
+        letter-spacing: -0.02em;
+      }
+
+      .reveal-sub,
+      .cta-desc,
+      .cta-note,
+      .testimonial-headline,
+      .profile-story,
+      .amount,
+      .pricing-card .amount,
+      .compare-card h3,
+      .pain-card h3,
+      .info-card h3,
+      .failure-step,
+      .step strong,
+      .table-wrap table,
+      .testimonial-body p,
+      .profile-text h2 {
+        margin: 0;
+      }
+
+      .reveal-sub,
+      .cta-desc,
+      .cta-note,
+      .profile-story,
+      .testimonial-body p,
+      .compare-card p,
+      .pain-card p,
+      .info-card p,
+      .pricing-card p,
+      .table-wrap td,
+      .table-wrap th,
+      .agenda-item,
+      .checklist li {
+        font-size: 28px;
+        line-height: 1.7;
+      }
+
+      .quote-slide,
+      .cta-slide {
+        background-color: var(--ink);
+        background-image: none;
+        color: var(--white);
+      }
+
+      .quote-slide .eyebrow,
+      .quote-slide .attribution,
+      .cta-slide .cta-note,
+      .cta-slide .cta-desc,
+      .cta-slide .eyebrow {
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .agenda-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+
+      .agenda-grid,
+      .compare-grid,
+      .card-grid,
+      .pain-cards,
+      .pricing-grid,
+      .profile-stats {
+        display: grid;
+        gap: 24px;
+      }
+
+      .agenda-grid.six {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .agenda-item,
+      .compare-card,
+      .pain-card,
+      .pricing-card,
+      .info-card,
+      .table-wrap,
+      .testimonial-copy,
+      .profile-main,
+      .profile-tags,
+      .profile-stats,
+      .qr-panel {
+        border-radius: 32px;
+      }
+
+      .agenda-item,
+      .compare-card,
+      .pain-card,
+      .pricing-card,
+      .info-card,
+      .table-wrap,
+      .testimonial-copy,
+      .profile-main,
+      .profile-stats,
+      .qr-panel {
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.56);
+      }
+
+      .agenda-item,
+      .compare-card,
+      .pain-card,
+      .pricing-card,
+      .info-card,
+      .testimonial-copy,
+      .profile-main,
+      .profile-stats,
+      .qr-panel {
+        padding: 32px 40px;
+      }
+
+      .agenda-item {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        justify-content: center;
+        min-height: 220px;
+      }
+
+      .agenda-item span {
+        font-size: 20px;
+        font-weight: 900;
+        color: var(--muted);
+      }
+
+      .agenda-item strong {
+        font-size: 36px;
+        line-height: 1.5;
+      }
+
+      .compare-grid,
+      .pricing-grid.two-col,
+      .result-grid,
+      .profile-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .card-grid,
+      .pain-cards,
+      .pricing-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .compare-card.accent {
+        background: var(--sumi);
+        border-color: var(--sumi);
+        color: var(--white);
+      }
+
+      .compare-card.accent h3,
+      .compare-card.accent p,
+      .compare-card.accent .label {
+        color: var(--white);
+      }
+
+      .compare-card.accent .label {
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .pricing-card.featured {
+        border: 2px solid var(--sumi);
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .danger-card,
+      .compare-card.danger {
+        border: 2px solid var(--sumi);
+      }
+
+      .compare-card .label,
+      .num,
+      .badge,
+      .result-highlight {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: fit-content;
+        min-width: 96px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: rgba(70, 70, 69, 0.1);
+        color: var(--sumi);
+        font-size: 20px;
+        font-weight: 900;
+        line-height: 1.4;
+      }
+
+      .compare-card h3,
+      .pain-card h3,
+      .info-card h3,
+      .profile-text h2 {
+        font-size: 42px;
+        line-height: 1.5;
+        font-weight: 900;
+      }
+
+      .flow-row,
+      .failure-flow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+
+      .step,
+      .failure-step {
+        min-width: 240px;
+        min-height: 140px;
+        padding: 24px 32px;
+        border-radius: 28px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.56);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        text-align: center;
+        font-size: 28px;
+        font-weight: 900;
+        line-height: 1.5;
+      }
+
+      .step span,
+      .timeline-index,
+      .check-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--sumi);
+        color: var(--white);
+        font-size: 24px;
+        font-weight: 900;
+        flex-shrink: 0;
+      }
+
+      .flow-arrow,
+      .failure-arrow {
+        font-size: 44px;
+        font-weight: 900;
+        color: var(--muted);
+      }
+
+      .checklist {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .checklist li {
+        display: grid;
+        grid-template-columns: 80px 1fr;
+        gap: 24px;
+        align-items: center;
+        padding: 32px 36px;
+        border-radius: 28px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.56);
+      }
+
+      .table-wrap {
+        padding: 16px;
+      }
+
+      .table-wrap table {
+        width: 100%;
+        border-collapse: collapse;
+        overflow: hidden;
+        border-radius: 24px;
+      }
+
+      .table-wrap th,
+      .table-wrap td {
+        padding: 18px 20px;
+        border: 1px solid rgba(70, 70, 69, 0.14);
+        background: rgba(255, 255, 255, 0.92);
+        text-align: center;
+        vertical-align: middle;
+      }
+
+      .table-wrap thead th,
+      .table-wrap th {
+        background: var(--sumi);
+        color: var(--white);
+        font-weight: 700;
+      }
+
+      .problem {
+        color: var(--muted);
+        font-weight: 700;
+      }
+
+      .highlight td,
+      .highlight th {
+        background: rgba(197, 165, 90, 0.16);
+      }
+
+      .pricing-card {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        min-height: 360px;
+      }
+
+      .pricing-card .amount {
+        font-size: 76px;
+        line-height: 1.1;
+        font-weight: 900;
+      }
+
+      .discount {
+        font-size: 32px;
+        font-weight: 900;
+        color: var(--ink);
+      }
+
+      .original {
+        text-decoration: line-through;
+        color: var(--muted);
+      }
+
+      .timeline-list {
+        display: grid;
+        gap: 20px;
+      }
+
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 20px;
+        align-items: start;
+        padding: 24px 28px;
+        border-radius: 28px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.56);
+      }
+
+      .timeline-copy,
+      .profile-text,
+      .testimonial-body,
+      .profile-tags {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .timeline-title {
+        font-size: 32px;
+        font-weight: 900;
+        line-height: 1.6;
+      }
+
+      .timeline-note,
+      .profile-story em,
+      .testimonial-headline mark {
+        color: var(--ink);
+        font-weight: 900;
+      }
+
+      .profile-main {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        gap: 40px;
+        align-items: center;
+      }
+
+      .profile-photo-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .profile-photo-placeholder {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--sumi);
+        color: var(--white);
+        font-size: 72px;
+        font-weight: 900;
+      }
+
+      .profile-tags {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+
+      .tag-label,
+      .stat-num {
+        font-size: 20px;
+        font-weight: 900;
+      }
+
+      .stat-num {
+        font-size: 48px;
+        line-height: 1.2;
+        font-family: "Inter", "Noto Sans JP", sans-serif;
+      }
+
+      .testimonial-slide .slide-main {
+        display: grid;
+        grid-template-columns: 320px 1fr;
+        grid-template-areas: "photo copy";
+        align-items: center;
+        gap: 40px;
+      }
+
+      .testimonial-photo {
+        grid-area: photo;
+        width: 320px;
+        height: 320px;
+        border-radius: 999px;
+        object-fit: cover;
+        border: 8px solid rgba(255, 255, 255, 0.5);
+        align-self: center;
+        justify-self: center;
+      }
+
+      .testimonial-slide .eyebrow,
+      .testimonial-content {
+        grid-area: copy;
+      }
+
+      .testimonial-headline {
+        font-size: 44px;
+        font-weight: 900;
+        line-height: 1.5;
+      }
+
+      .testimonial-headline mark {
+        background: transparent;
+        font-weight: 900;
+      }
+
+      .qr-content-centered {
+        align-items: center;
+        text-align: center;
+      }
+
+      .qr-content h2 {
+        margin: 0;
+        font-size: 56px;
+        font-weight: 900;
+        line-height: 1.5;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="deck" id="deck">
+      <section class="slide hero is-active" data-slide="1">
+        <header class="slide-header"></header>
+        <div class="slide-main" style="top:0;left:0;width:100%;bottom:0;">
+<div class="hero-blue-panel" aria-hidden="true"></div>
+        <div class="content hero-content">
+          <p class="cover-kicker">2時間のハンズオン形式</p>
+          <h1>初心者のための<br>ClaudeCode<br>セットアップセミナー</h1>
+          <p class="lead">基礎＋実践型セミナー</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>01</span></footer>
+      </section>
+      <section class="slide agenda-slide" data-slide="2">
+        <header class="slide-header"></header>
+        <div class="slide-main">
+<div class="agenda-header">
+          <h2>本日の流れ</h2>
+          <span></span>
+        </div>
+        <div class="agenda-grid six" aria-label="目次">
+          <div class="agenda-item"><span>01</span><strong>なぜ今、AIなのか</strong></div>
+          <div class="agenda-item"><span>02</span><strong>環境で差が付く</strong></div>
+          <div class="agenda-item"><span>03</span><strong>Claude Codeの基礎</strong></div>
+          <div class="agenda-item"><span>04</span><strong>ハンズオン体験</strong></div>
+          <div class="agenda-item"><span>05</span><strong>セキュリティ講義</strong></div>
+          <div class="agenda-item"><span>06</span><strong>お知らせ</strong></div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>02</span></footer>
+      </section>
+      <section class="slide" data-slide="3">
+        <header class="slide-header"></header>
+        <div class="slide-main">
+<div class="reveal-content">
+          <p class="reveal-main">最近、周りでAIを使う人、<br>増えていませんか？</p>
+          <p class="reveal-sub">AIによって働き方が変化している</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>03</span></footer>
+      </section>
+      <section class="slide" data-slide="4">
+        <header class="slide-header"><h2 class="slide-title">世界のAI活用状況</h2></header>
+        <div class="slide-main">
+          <h2>個人のAI利用率：世界はもう当たり前</h2>
+        <div class="content">
+          <div class="compare-grid" style="grid-template-columns:repeat(4,1fr);gap:28px;margin-top:40px;">
+            <article class="compare-card muted" style="text-align:center;padding:40px 20px;">
+              <span class="label" style="margin-bottom:14px;">日本</span>
+              <h3 style="font-size:80px;line-height:1;color:var(--text-muted);">26.7<small style="font-size:30px;font-weight:700;">%</small></h3>
+            </article>
+            <article class="compare-card muted" style="text-align:center;padding:40px 20px;">
+              <span class="label" style="margin-bottom:14px;">ドイツ</span>
+              <h3 style="font-size:80px;line-height:1;">59.2<small style="font-size:30px;font-weight:700;">%</small></h3>
+            </article>
+            <article class="compare-card muted" style="text-align:center;padding:40px 20px;">
+              <span class="label" style="margin-bottom:14px;">米国</span>
+              <h3 style="font-size:80px;line-height:1;">68.8<small style="font-size:30px;font-weight:700;">%</small></h3>
+            </article>
+            <article class="compare-card accent" style="text-align:center;padding:40px 20px;">
+              <span class="label" style="margin-bottom:14px;">中国</span>
+              <h3 style="font-size:80px;line-height:1;">81.2<small style="font-size:30px;font-weight:700;">%</small></h3>
+            </article>
+          </div>
+          <p class="insight">日本も前年 9.1% → 26.7% へ約3倍。波は、確実に来ています。</p>
+          <p style="margin-top:14px;font-size:23px;color:var(--text-muted);font-weight:700;">出典：総務省「令和7年版 情報通信白書」（2025年）— 個人の生成AI利用率</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>04</span></footer>
+      </section>
+      <section class="slide cards" data-slide="5">
+        <header class="slide-header"><h2 class="slide-title">経営層の多くがAI活用に意欲的</h2></header>
+        <div class="slide-main">
+          <h2>経営者はAIの価値に気づいている</h2>
+        <div class="content">
+          <div class="card-grid">
+            <article class="info-card">
+              <h3 style="font-size:78px;color:var(--primary);line-height:1;margin-bottom:14px;">34.5<small style="font-size:30px;">%</small></h3>
+              <p>生成AIを業務で活用する企業。2年前の17.3%から<strong style="color:var(--primary);">約2倍</strong>に。</p>
+            </article>
+            <article class="info-card">
+              <h3 style="font-size:78px;color:var(--primary);line-height:1;margin-bottom:14px;">67.7<small style="font-size:30px;">%</small></h3>
+              <p>「AIを大いに理解」している経営者。一般社員は30.4%で、<strong style="color:var(--primary);">経営層が先行</strong>。</p>
+            </article>
+            <article class="info-card">
+              <h3 style="font-size:78px;color:var(--primary);line-height:1;margin-bottom:14px;">86.7<small style="font-size:30px;">%</small></h3>
+              <p>活用している企業のうち、「業務に効果が出ている」と答えた割合。</p>
+            </article>
+          </div>
+          <p class="insight">「経営者は学ぶべき」——その声には、数字の裏づけがあります。</p>
+          <p style="margin-top:14px;font-size:23px;color:var(--text-muted);font-weight:700;">出典：帝国データバンク「生成AIに関する企業の動向調査」（2026年3月）</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>05</span></footer>
+      </section>
+      <section class="slide quote-slide" data-slide="6">
+        <header class="slide-header"></header>
+        <div class="slide-main">
+<div class="quote-content">
+          <blockquote>でも「自分にはまだ関係ない」と<br>思っていませんか？</blockquote>
+          <p class="attribution">そのまだが、差のはじまりです。</p>
+        </div>
+        </div>
+        <footer class="slide-footer dark-footer"><span>ClaudeCodeセットアップセミナー</span><span>06</span></footer>
+      </section>
+      <section class="slide" data-slide="7">
+        <header class="slide-header"></header>
+        <div class="slide-main">
+<div class="reveal-content">
+          <p class="reveal-main">AIのポテンシャルを知ることで<br>今すぐ動き出したくなるはず</p>
+          <p class="reveal-sub">広がっているのは、AIを<strong style="color:var(--primary);">使える / 使えない</strong>の差だけです。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>07</span></footer>
+      </section>
+      <section class="slide quote-slide" data-slide="8">
+        <header class="slide-header"></header>
+        <div class="slide-main">
+<div class="quote-content">
+          <blockquote>現在AIを使えていないのは<br>「環境」のせいです。</blockquote>
+          <p class="attribution">差は才能ではなく、環境があったかどうか。</p>
+        </div>
+        </div>
+        <footer class="slide-footer dark-footer"><span>ClaudeCodeセットアップセミナー</span><span>08</span></footer>
+      </section>
+      <section class="slide checklist-slide" data-slide="9">
+        <header class="slide-header"><h2 class="slide-title">学べる環境の重要性</h2></header>
+        <div class="slide-main">
+
+        <div class="content checklist-content">
+          <h2>非エンジニアの環境</h2>
+          <ul class="checklist">
+            <li><span class="check-icon">1</span><strong>学校でも会社でも、AIの使い方は教わってこなかった</strong></li>
+            <li><span class="check-icon">2</span><strong>周りに気軽に聞ける人がいなかった</strong></li>
+            <li><span class="check-icon">3</span><strong>独学は最初の環境構築（あのVSCodeの画面）で心が折れる</strong></li>
+            <li><span class="check-icon">4</span><strong>ツールがエンジニア専用の顔をしていた</strong></li>
+          </ul>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>09</span></footer>
+      </section>
+      <section class="slide" data-slide="10">
+        <header class="slide-header"><h2 class="slide-title">AI脅威論に対する見解</h2></header>
+        <div class="slide-main">
+
+        <div class="reveal-content">
+          <p class="reveal-main" style="font-size:84px;">AIは、あなたの<br>仕事を奪いません。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>10</span></footer>
+      </section>
+      <section class="slide comparison" data-slide="11">
+        <header class="slide-header"><h2 class="slide-title">AI登場で競争のルールが変化した</h2></header>
+        <div class="slide-main">
+          <h2>あなたの仕事を奪うのはAIが使える人</h2>
+        <div class="content">
+          <div class="compare-grid">
+            <article class="compare-card muted">
+              <span class="label">これまでのやり方</span>
+              <h3 style="font-size:88px;">10<small style="font-size:34px;font-weight:700;color:var(--text-muted);">時間</small></h3>
+              <p>手作業・外注・やり直し。時間がそのままコストになる。</p>
+            </article>
+            <article class="compare-card accent">
+              <span class="label">AIを使う人</span>
+              <h3 style="font-size:88px;">1<small style="font-size:34px;font-weight:700;">時間</small></h3>
+              <p>同じ成果を、空いた9時間は次の打ち手へ回せる。</p>
+            </article>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>11</span></footer>
+      </section>
+      <section class="slide" data-slide="12">
+        <header class="slide-header"></header>
+        <div class="slide-main">
+<div class="reveal-content">
+          <p class="reveal-main" style="font-size:80px;">AIではなく、AIが使える<br>一部の人が仕事を奪う</p>
+          <p class="reveal-sub" style="font-size:46px;color:var(--primary);font-weight:900;margin-top:40px;">AIを使う同業者です。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>12</span></footer>
+      </section>
+      <section class="slide comparison" data-slide="13">
+        <header class="slide-header"><h2 class="slide-title">よくある誤解①</h2></header>
+        <div class="slide-main">
+          <h2>「ChatGPTを使ってるから大丈夫」</h2>
+        <div class="content">
+          <div class="compare-grid">
+            <article class="compare-card muted">
+              <span class="label">本音</span>
+              <h3>もう使えている<br>つもりだった</h3>
+              <p>毎日チャットで質問している。だから自分は遅れていない、はず。</p>
+            </article>
+            <article class="compare-card accent">
+              <span class="label">気づき</span>
+              <h3>答えをもらうと<br>作って動かすは別</h3>
+              <p>ChatGPTは入口。その先に、実際に手を動かして形にする段階がある。</p>
+            </article>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>13</span></footer>
+      </section>
+      <section class="slide comparison" data-slide="14">
+        <header class="slide-header"><h2 class="slide-title">よくある誤解②</h2></header>
+        <div class="slide-main">
+          <h2>「難しそう自分には無理そう」</h2>
+        <div class="content">
+          <div class="compare-grid">
+            <article class="compare-card muted">
+              <span class="label">本音</span>
+              <h3>専門用語・英語の<br>画面で挫折した</h3>
+              <p>一度開いてみたけど、何をどうすればいいのか分からなかった。</p>
+            </article>
+            <article class="compare-card accent">
+              <span class="label">気づき</span>
+              <h3>難しかったのは過去。<br>今は日本語で動く</h3>
+              <p>「〇〇して」と日本語で頼むだけ。コードを書く必要はありません。</p>
+            </article>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>14</span></footer>
+      </section>
+      <section class="slide comparison" data-slide="15">
+        <header class="slide-header"><h2 class="slide-title">よくある誤解③</h2></header>
+        <div class="slide-main">
+          <h2>「AIの専門家になりたいわけじゃない」</h2>
+        <div class="content">
+          <div class="compare-grid">
+            <article class="compare-card muted">
+              <span class="label">本音</span>
+              <h3>自分の領域では<br>ない気がする</h3>
+              <p>プログラミングは専門職の世界。自分が触る場所ではない。</p>
+            </article>
+            <article class="compare-card accent">
+              <span class="label">気づき</span>
+              <h3>業務を知る人ほど<br>効く道具</h3>
+              <p>むしろ業務を熟知した非エンジニア・経営者こそ成果が出ます。</p>
+            </article>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>15</span></footer>
+      </section>
+      <section class="slide" data-slide="16">
+        <header class="slide-header"><h2 class="slide-title">よくある誤解④</h2></header>
+        <div class="slide-main">
+          <h2>「外注で済ませた方がラク」</h2>
+        <div class="content">
+          <div class="pain-cards" style="grid-template-columns:repeat(3,1fr);">
+            <div class="pain-card">
+              <h3>お金がかかる</h3>
+              <p>頼むたびに費用が発生。小さな修正でも依頼ごとにコストが積み上がる。</p>
+            </div>
+            <div class="pain-card">
+              <h3>伝わらない</h3>
+              <p>イメージが伝わらず、何度も会話のラリー。思った形にならない。</p>
+            </div>
+            <div class="pain-card">
+              <h3>結局、待たされる</h3>
+              <p>依頼して待つ。納品まで時間がかかり、スピードが出ない。</p>
+            </div>
+          </div>
+          <p class="insight">「自分でできたらなあ」——その距離が、もう手の届くところに。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>16</span></footer>
+      </section>
+      <section class="slide comparison" data-slide="17">
+        <header class="slide-header"><h2 class="slide-title">よくある誤解⑤</h2></header>
+        <div class="slide-main">
+          <h2>「忙しいから学ぶのはもうちょっと後で良いかも」</h2>
+        <div class="content">
+          <div class="compare-grid">
+            <article class="compare-card accent">
+              <span class="label">今</span>
+              <h3>始めれば差別化</h3>
+              <p>まだ学んでいない人が多い今は、差をつける側に回れるチャンス。</p>
+            </article>
+            <article class="compare-card muted">
+              <span class="label">数年後</span>
+              <h3>できて当たり前に</h3>
+              <p>AIはワード・エクセルと同じ基礎スキルへ。あとからでは、ただの追いつき。</p>
+            </article>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>17</span></footer>
+      </section>
+      <section class="slide flow" data-slide="18">
+        <header class="slide-header"><h2 class="slide-title">よくある誤解⑥</h2></header>
+        <div class="slide-main">
+          <h2>「一時的な流行でしょ？」</h2>
+        <div class="content">
+          <div class="flow-row">
+            <div class="step"><span>1</span><strong>電気</strong></div>
+            <div class="flow-arrow">→</div>
+            <div class="step"><span>2</span><strong>PC</strong></div>
+            <div class="flow-arrow">→</div>
+            <div class="step"><span>3</span><strong>スマホ</strong></div>
+            <div class="flow-arrow">→</div>
+            <div class="step"><span>4</span><strong>AI</strong></div>
+          </div>
+          <p class="insight">流行が終わるのは消えるときと生活に浸透したとき。AIは後者。</p>
+          <div style="margin-top:32px;background:var(--gray);border-radius:16px;padding:26px 36px;border-left:8px solid var(--primary);">
+            <p style="font-size:25px;font-weight:900;color:var(--primary);margin-bottom:8px;">たとえば、タピオカ</p>
+            <p style="font-size:29px;font-weight:700;color:var(--dark);line-height:1.5;">5年前に流行ったタピオカ屋は、今はニュースで見かけなくなった。でも街中には、まだたくさん残っている。</p>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>18</span></footer>
+      </section>
+      <section class="slide" data-slide="19">
+        <header class="slide-header"><h2 class="slide-title">そもそも</h2></header>
+        <div class="slide-main">
+<div class="reveal-content">
+          
+          <p class="reveal-main" style="font-size:84px;">Claude Code とは？</p>
+          <p class="reveal-sub" style="font-size:48px;color:var(--primary);font-weight:900;margin-top:36px;">あなたの代わりに、手を動かすAI。</p>
+          <p class="reveal-sub" style="margin-top:20px;">相談に乗るだけでなく、実際にファイルを作り、ツールを動かすところまでやってくれます。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>19</span></footer>
+      </section>
+      <section class="slide comparison" data-slide="20">
+        <header class="slide-header"><h2 class="slide-title">ChatGPTとClaudeCodeの違いとは？</h2></header>
+        <div class="slide-main">
+          <h2>役割が大きく異なる</h2>
+        <div class="content">
+          <div class="compare-grid">
+            <article class="compare-card muted">
+              <span class="label">ChatGPT・Gemini</span>
+              <h3>答えを教えてくれる<br>相談相手</h3>
+              <p>やり方を文章で返してくれる。実際の作業は、自分でやることになる。</p>
+            </article>
+            <article class="compare-card accent">
+              <span class="label">Claude Code</span>
+              <h3>指示したら手を動かす<br>実働部隊</h3>
+              <p>日本語で頼めば、ファイル作成から動かすところまで実行してくれる。</p>
+            </article>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>20</span></footer>
+      </section>
+      <section class="slide" data-slide="21">
+        <header class="slide-header"><h2 class="slide-title">3つのAIを比べてみる</h2></header>
+        <div class="slide-main">
+          <h2>ChatGPT・Gemini・Claude Code</h2>
+        <div class="content">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>比べるポイント</th>
+                  <th>ChatGPT</th>
+                  <th>Gemini</th>
+                  <th style="background:var(--accent);">Claude Code</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>主な役割</td>
+                  <td>相談・文章生成</td>
+                  <td>相談・Google連携</td>
+                  <td style="font-weight:900;">指示通り手を動かす</td>
+                </tr>
+                <tr>
+                  <td>ファイル作成・操作</td>
+                  <td class="problem">自分でやる</td>
+                  <td class="problem">自分でやる</td>
+                  <td style="font-weight:900;">AIが実行</td>
+                </tr>
+                <tr>
+                  <td>得意なこと</td>
+                  <td>会話・アイデア出し</td>
+                  <td>検索・資料作成</td>
+                  <td style="font-weight:900;">ツール・アプリ制作</td>
+                </tr>
+                <tr>
+                  <td>たとえるなら</td>
+                  <td>相談相手</td>
+                  <td>相談相手</td>
+                  <td style="font-weight:900;">実働するAI社員</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>21</span></footer>
+      </section>
+      <section class="slide cards" data-slide="22">
+        <header class="slide-header"><h2 class="slide-title">こんな方におすすめ</h2></header>
+        <div class="slide-main">
+          <h2>特にAI学習を推奨する方</h2>
+        <div class="content">
+          <div class="card-grid">
+            <article class="info-card">
+              <span class="num">1</span>
+              <h3>オンライン秘書に<br>依頼している</h3>
+              <p>オンラインの単純作業は、ほとんどAIが担えます。</p>
+            </article>
+            <article class="info-card">
+              <span class="num">2</span>
+              <h3>定型作業が<br>多い</h3>
+              <p>見積・日報・集計など、繰り返しの作業ほど自動化が効く。</p>
+            </article>
+            <article class="info-card">
+              <span class="num">3</span>
+              <h3>外注に<br>頼っている</h3>
+              <p>外注していた制作・作業を、自分の手で内製化できる。</p>
+            </article>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>22</span></footer>
+      </section>
+      <section class="slide comparison" data-slide="23">
+        <header class="slide-header"><h2 class="slide-title">AI導入で実現できること①</h2></header>
+        <div class="slide-main">
+          <h2>外注していた作業の内製化</h2>
+        <div class="content">
+          <div class="compare-grid">
+            <article class="compare-card muted">
+              <span class="label">これまで</span>
+              <h3>外注費が<br>出ていく</h3>
+              <p>依頼して、待って、お金を払う。修正のたびにコストが増える。</p>
+            </article>
+            <article class="compare-card accent">
+              <span class="label">これから</span>
+              <h3>自分の手に戻る</h3>
+              <p>外注費がそのまま浮く。しかも、その場ですぐに直せる。</p>
+            </article>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>23</span></footer>
+      </section>
+      <section class="slide" data-slide="24">
+        <header class="slide-header"><h2 class="slide-title">AI導入で実現できること②</h2></header>
+        <div class="slide-main">
+
+        <div class="content emphasis-content">
+          <h2>アイデアが、即・形になる</h2>
+          <div class="failure-flow" style="margin-top:48px;">
+            <div class="failure-step" style="color:var(--text-muted);">思いつき</div>
+            <span class="failure-arrow">→</span>
+            <div class="failure-step" style="background:var(--primary);color:var(--white);border-color:var(--primary);">その場で形に</div>
+          </div>
+          <p class="insight" style="margin-top:48px;">思いつきと完成の距離が、ゼロに近づきます。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>24</span></footer>
+      </section>
+      <section class="slide section-slide" data-slide="25">
+        <header class="slide-header"></header>
+        <div class="slide-main" style="top:0;left:0;width:100%;bottom:0;">
+<div class="section-content">
+          <p class="section-number">事例紹介</p>
+          <h2>いくつか事例を<br>見ていきましょう</h2>
+          <p>実際にAIで成果を出した方たちの話</p>
+        </div>
+        </div>
+        <footer class="slide-footer dark-footer"><span>ClaudeCodeセットアップセミナー</span><span>25</span></footer>
+      </section>
+      <section class="slide" data-slide="26">
+        <header class="slide-header"><h2 class="slide-title">年齢は関係ない</h2></header>
+        <div class="slide-main">
+
+        <div class="reveal-content">
+          <p class="reveal-main" style="font-size:80px;">幅広い年代・ITスキルの方でも<br>身に付けられる</p>
+          <p class="reveal-sub" style="margin-top:36px;">年齢も、職種も、壁ではありません。<br>違いは「学べる環境があったかどうか」だけです。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>26</span></footer>
+      </section>
+      <section class="slide" data-slide="27">
+        <header class="slide-header"></header>
+        <div class="slide-main">
+<div class="reveal-content">
+          <p class="reveal-main" style="font-size:80px;">始めるタイミングで<br>一生分の差が生まれる</p>
+          <p class="reveal-sub" style="font-size:46px;color:var(--primary);font-weight:900;margin-top:36px;">不安の答えは、今ここで始めること。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>27</span></footer>
+      </section>
+      <section class="slide quote-slide" data-slide="28">
+        <header class="slide-header"></header>
+        <div class="slide-main">
+<div class="quote-content">
+          <blockquote>本セミナーが皆さんの転機になると<br>信じています</blockquote>
+          <p class="attribution">理解より、体験が人を変えます。</p>
+        </div>
+        </div>
+        <footer class="slide-footer dark-footer"><span>ClaudeCodeセットアップセミナー</span><span>28</span></footer>
+      </section>
+      <section class="slide comparison" data-slide="29">
+        <header class="slide-header"><h2 class="slide-title">ハンズオンの準備</h2></header>
+        <div class="slide-main">
+          <h2>Claude Code を使うための準備</h2>
+        <div class="content">
+          <div class="compare-grid">
+            <article class="compare-card accent">
+              <span class="label">おすすめ</span>
+              <h3>Claude への課金</h3>
+              <p>Claude Code を快適に使うなら、まず Claude の有料プランへ登録します。</p>
+            </article>
+            <article class="compare-card muted">
+              <span class="label">代替でもOK</span>
+              <h3>ChatGPT への課金</h3>
+              <p>Claude への課金が難しい方は、ChatGPT の有料プランでも大丈夫です。</p>
+            </article>
+          </div>
+          <p class="insight">まずは「使える状態」を整えることがスタートライン。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>29</span></footer>
+      </section>
+      <section class="slide" data-slide="30">
+        <header class="slide-header"><h2 class="slide-title">料金の目安</h2></header>
+        <div class="slide-main">
+          <h2>Claude の使用料金</h2>
+        <div class="content">
+          <div class="pricing-grid">
+            <div class="pricing-card">
+              <span class="badge">無料</span>
+              <p class="plan-name">Free</p>
+              <p class="amount">0<small>円</small></p>
+              <p class="note">まず試したい方向け。使える量に制限あり。</p>
+            </div>
+            <div class="pricing-card featured">
+              <span class="badge">おすすめ</span>
+              <p class="plan-name">Pro</p>
+              <p class="amount">約3,000<small>円/月</small></p>
+              <p class="note">個人利用の定番。今日のハンズオンはこれでOK。</p>
+            </div>
+            <div class="pricing-card">
+              <span class="badge">たくさん使う方</span>
+              <p class="plan-name">Max</p>
+              <p class="amount">約15,000<small>円〜/月</small></p>
+              <p class="note">毎日がっつり使う方向け。利用量が大幅アップ。</p>
+            </div>
+          </div>
+          <p class="insight">まずは Pro で十分。物足りなくなったら上位プランへ。</p>
+          <p style="margin-top:14px;font-size:23px;color:var(--text-muted);font-weight:700;">※ 料金は2026年時点の目安です。最新の金額は公式サイトをご確認ください。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>30</span></footer>
+      </section>
+      <section class="slide comparison" data-slide="31">
+        <header class="slide-header"><h2 class="slide-title">Claude を使う方法は2つ</h2></header>
+        <div class="slide-main">
+          <h2>Claude を使用する方法 2選</h2>
+        <div class="content">
+          <div class="compare-grid">
+            <article class="compare-card accent">
+              <span class="label">おすすめ</span>
+              <h3>サブスクリプション</h3>
+              <p>月額の定額制。追加料金がかからず、使いすぎてもコストが膨らまない。初心者はこちら。</p>
+            </article>
+            <article class="compare-card muted">
+              <span class="label">上級者向け</span>
+              <h3>API 経由での使用</h3>
+              <p>使った分だけ支払う従量課金。柔軟だが、使うほど料金が積み上がっていく。</p>
+            </article>
+          </div>
+          <p class="insight">おすすめはサブスクリプション。追加料金がかからず、安心して使えます。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>31</span></footer>
+      </section>
+      <section class="slide section-slide" data-slide="32">
+        <header class="slide-header"></header>
+        <div class="slide-main" style="top:0;left:0;width:100%;bottom:0;">
+<div class="section-content">
+          <p class="section-number">ハンズオン</p>
+          <h2>では、実際に<br>作ってみましょう</h2>
+          <p>期待のまま、手を動かす時間へ</p>
+        </div>
+        </div>
+        <footer class="slide-footer dark-footer"><span>ClaudeCodeセットアップセミナー</span><span>32</span></footer>
+      </section>
+      <section class="slide section-slide" data-slide="33">
+        <header class="slide-header"></header>
+        <div class="slide-main" style="top:0;left:0;width:100%;bottom:0;">
+<div class="section-content">
+          <h2>一緒にやれば、大丈夫</h2>
+          <p>完了までサポートします。足りなかったのは環境。<br>今日この場が、その環境です。</p>
+        </div>
+        </div>
+        <footer class="slide-footer dark-footer"><span>ClaudeCodeセットアップセミナー</span><span>33</span></footer>
+      </section>
+      <section class="slide checklist-slide" data-slide="34">
+        <header class="slide-header"><h2 class="slide-title">STEP 1</h2></header>
+        <div class="slide-main">
+
+        <div class="content checklist-content">
+          <h2>環境構築（セットアップ）</h2>
+          <ul class="checklist">
+            <li><span class="check-icon">1</span><strong>Claude Code をインストールする</strong></li>
+            <li><span class="check-icon">2</span><strong>サインインして、最初の画面を開く</strong></li>
+            <li><span class="check-icon">3</span><strong>「動く状態」になったことを確認する</strong></li>
+          </ul>
+          <p class="insight">一番こわい所。1ステップずつ、詰まっても恥ずかしくありません。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>34</span></footer>
+      </section>
+      <section class="slide" data-slide="35">
+        <header class="slide-header"><h2 class="slide-title">チェックポイント</h2></header>
+        <div class="slide-main">
+<div class="reveal-content">
+          
+          <p class="reveal-main" style="font-size:84px;">セットアップ、<br>完了です。</p>
+          <p class="reveal-sub" style="margin-top:36px;">全員そろうのを待ちましょう。<br>これが、今日<strong style="color:var(--primary);">最初の小さな成功体験</strong>です。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>35</span></footer>
+      </section>
+      <section class="slide flow" data-slide="36">
+        <header class="slide-header"><h2 class="slide-title">STEP 2 ／ 約10分</h2></header>
+        <div class="slide-main">
+          <h2>簡単なツールを作ってみる</h2>
+        <div class="content">
+          <div class="flow-row">
+            <div class="step"><span>1</span><strong>作りたいものを<br>日本語で伝える</strong></div>
+            <div class="flow-arrow">→</div>
+            <div class="step"><span>2</span><strong>Claude Code が<br>手を動かす</strong></div>
+            <div class="flow-arrow">→</div>
+            <div class="step"><span>3</span><strong>ツールが<br>動く</strong></div>
+          </div>
+          <p class="insight">「自分の指示で動いてる」——確実に動く体験を。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>36</span></footer>
+      </section>
+      <section class="slide" data-slide="37">
+        <header class="slide-header"><h2 class="slide-title">STEP 3</h2></header>
+        <div class="slide-main">
+<div class="reveal-content">
+          
+          <p class="reveal-main" style="font-size:84px;">公開してみましょう</p>
+          <p class="reveal-sub" style="margin-top:36px;">自分が作ったものが、世界に出る。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>37</span></footer>
+      </section>
+      <section class="slide quote-slide" data-slide="38">
+        <header class="slide-header"></header>
+        <div class="slide-main">
+<div class="quote-content">
+          <blockquote>今の気持ちをシェアしてみましょう</blockquote>
+          <p class="attribution" style="font-size:42px;color:#fff;font-weight:900;margin-top:32px;">ClaudeCodeの可能性</p>
+        </div>
+        </div>
+        <footer class="slide-footer dark-footer"><span>ClaudeCodeセットアップセミナー</span><span>38</span></footer>
+      </section>
+      <section class="slide cards" data-slide="39">
+        <header class="slide-header"><h2 class="slide-title">セキュリティ対策のポイント3選</h2></header>
+        <div class="slide-main">
+          <h2>必ず押さえておきたいセキュリティの話</h2>
+        <div class="content">
+          <div class="card-grid">
+            <article class="info-card danger-card">
+              <span class="num">!</span>
+              <h3>公開範囲に<br>注意する</h3>
+              <p>誰でも見られる状態になっていないか。出してよい情報かを確認する。</p>
+            </article>
+            <article class="info-card danger-card">
+              <span class="num">!</span>
+              <h3>秘密情報を<br>置かない</h3>
+              <p>パスワードや鍵などの大事な情報を、そのまま書き込まない。</p>
+            </article>
+            <article class="info-card danger-card">
+              <span class="num">!</span>
+              <h3>不明点は<br>誰かに相談する</h3>
+              <p>判断に迷ったら一人で抱えず確認する。安全な使い方は、伴走しながら身につく。</p>
+            </article>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>39</span></footer>
+      </section>
+      <section class="slide comparison" data-slide="40">
+        <header class="slide-header"><h2 class="slide-title">AI活用の基礎と発展</h2></header>
+        <div class="slide-main">
+          <h2>AIの真の強みはレバレッジがかかること</h2>
+        <div class="content">
+          <div class="compare-grid">
+            <article class="compare-card danger">
+              <span class="label">基礎的な使い方</span>
+              <h3>今の業務を<br>そのまま置き換える</h3>
+              <p>既存のやり方をなぞるだけ。効果が頭打ちになりやすい。</p>
+            </article>
+            <article class="compare-card accent">
+              <span class="label">発展的な使い方</span>
+              <h3>AIが動きやすい<br>業務フローを作る</h3>
+              <p>AIは時間の限界を無くす。前提から設計し直すと、伸び方が変わる。</p>
+            </article>
+          </div>
+          <p class="insight">ClaudeCodeでできること：デザイナーではなくても、SNS・サイト等のデザインを統一できる。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>40</span></footer>
+      </section>
+      <section class="slide" data-slide="41">
+        <header class="slide-header"><h2 class="slide-title">3つの学習スタイル</h2></header>
+        <div class="slide-main">
+          <h2>学習スタイルごとの比較</h2>
+        <div class="content">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>学び方</th>
+                  <th>強み</th>
+                  <th>弱点</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>独学</td>
+                  <td>費用がかからない</td>
+                  <td class="problem">挫折・セキュリティ事故のリスク</td>
+                </tr>
+                <tr>
+                  <td>動画＋チャット</td>
+                  <td>自分のペースで進められる</td>
+                  <td class="problem">質問しづらさが残る</td>
+                </tr>
+                <tr class="highlight">
+                  <td><strong>マンツーマン</strong></td>
+                  <td><strong>恥ずかしがらず質問でき、自分のペースで進む</strong></td>
+                  <td><strong>少人数・限定枠</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>41</span></footer>
+      </section>
+      <section class="slide" data-slide="42">
+        <header class="slide-header"><h2 class="slide-title">AI伴走支援サービスのご案内</h2></header>
+        <div class="slide-main">
+        <div class="content" style="align-items:center;text-align:center;">
+          <p class="reveal-main" style="font-size:60px;">ClaudeCodeを活用して業務課題を解決する<br><span style="color:var(--primary);">3ヶ月の伴走支援講座</span></p>
+          <p class="reveal-sub" style="max-width:1480px;">忙しくても大丈夫。スキマ時間を使った短期集中＆強制力のある環境で、あなたの「作りたい業務効率化アイデア」を必ず形に。専門サポートが最後まで伴走します。</p>
+          <div class="compare-grid" style="grid-template-columns:repeat(3,1fr);width:100%;max-width:1200px;margin-top:12px;">
+            <article class="compare-card muted" style="text-align:center;padding:36px 20px;"><h3>完走率100%</h3><p>更新中</p></article>
+            <article class="compare-card muted" style="text-align:center;padding:36px 20px;"><h3>専任講師</h3><p>サポート</p></article>
+            <article class="compare-card muted" style="text-align:center;padding:36px 20px;"><h3>最短翌日</h3><p>受講スタート</p></article>
+          </div>
+          <p style="margin-top:20px;font-size:32px;font-weight:700;"><a href="https://president-salon.com/" style="color:var(--primary);text-decoration:underline;">https://president-salon.com/</a></p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>42</span></footer>
+      </section>
+      <section class="slide cards" data-slide="43">
+        <header class="slide-header"><h2 class="slide-title">このサービスの特徴</h2></header>
+        <div class="slide-main">
+          <h2>短期集中で身につけ、「環境」でずっと伸ばし続ける</h2>
+        <div class="content">
+          <div class="card-grid" style="grid-template-columns:repeat(2,1fr);">
+            <article class="info-card">
+              <span class="num">01</span>
+              <h3>作りたいものベース</h3>
+              <p>あなたの作りたいものを起点に、ゴールを一緒に定義します。</p>
+            </article>
+            <article class="info-card">
+              <span class="num">02</span>
+              <h3>短期集中マンツーマン伴走</h3>
+              <p>3ヶ月で全8回のマンツーマン。スキマ時間で最短の成果へ。</p>
+            </article>
+            <article class="info-card">
+              <span class="num">03</span>
+              <h3>会員サイト＋チャットサポート</h3>
+              <p>スキル集・Tipsが見放題。合間もいつでも質問できる。</p>
+            </article>
+            <article class="info-card">
+              <span class="num">04</span>
+              <h3>作業会・受講者コミュニティ</h3>
+              <p>定期開催の作業会と、成長志向の仲間との横のつながり。</p>
+            </article>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>43</span></footer>
+      </section>
+      <section class="slide cards" data-slide="44">
+        <header class="slide-header"><h2 class="slide-title">選ばれる理由</h2></header>
+        <div class="slide-main">
+          <h2>独学でも、動画教材でもない。「作って終われる」伴走。</h2>
+        <div class="content">
+          <div class="card-grid">
+            <article class="info-card">
+              <span class="num">01</span>
+              <h3>完成率100%</h3>
+              <p>業務効率化アイデアを起点に「必ず形になる」まで伴走。</p>
+            </article>
+            <article class="info-card">
+              <span class="num">02</span>
+              <h3>強制力のある環境</h3>
+              <p>マンツーマン＋作業会＋コミュニティで、やりきれる。</p>
+            </article>
+            <article class="info-card">
+              <span class="num">03</span>
+              <h3>スキマ時間で短期集中</h3>
+              <p>忙しい経営者の時間を最優先。最短ルートで成果へ。</p>
+            </article>
+            <article class="info-card">
+              <span class="num">04</span>
+              <h3>実務目線の伴走</h3>
+              <p>エンジニア視点でROIに直結する「使える形」に。</p>
+            </article>
+            <article class="info-card">
+              <span class="num">05</span>
+              <h3>学び続けられる会員サイト</h3>
+              <p>スキル集・Tipsが常に更新。ノウハウが陳腐化しない。</p>
+            </article>
+            <article class="info-card">
+              <span class="num">06</span>
+              <h3>横のつながり</h3>
+              <p>作業会・コミュニティで、同じ志の経営者と続けられる。</p>
+            </article>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>44</span></footer>
+      </section>
+      <section class="slide cards" data-slide="45">
+        <header class="slide-header"><h2 class="slide-title">作業会・受講者コミュニティ</h2></header>
+        <div class="slide-main">
+          <h2>ひとりで止まらない、仲間と進める環境</h2>
+        <div class="content">
+          <div class="card-grid" style="grid-template-columns:repeat(2,1fr);">
+            <article class="info-card">
+              <span class="num">01</span>
+              <h3>対面の作業会も開催</h3>
+              <p>オンラインに加え、顔を合わせる作業会も。集中して手を動かせる。</p>
+            </article>
+            <article class="info-card">
+              <span class="num">02</span>
+              <h3>成長志向のネットワーク</h3>
+              <p>AIを学び事業を伸ばす経営者だけが集まる。実践的な刺激が得られる。</p>
+            </article>
+            <article class="info-card">
+              <span class="num">03</span>
+              <h3>その場で質問・相談</h3>
+              <p>詰まったところを持ち寄って、一緒に解消できる。</p>
+            </article>
+            <article class="info-card">
+              <span class="num">04</span>
+              <h3>続けられるしくみ</h3>
+              <p>ひとりだと続かないことも、仲間がいれば自然と続く。</p>
+            </article>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>45</span></footer>
+      </section>
+      <section class="slide testimonial-slide" data-slide="46">
+        <header class="slide-header"><h2 class="slide-title">受講生の声</h2></header>
+        <div class="slide-main">
+<img class="testimonial-photo" src="./assets/kajiya-profile.jpg" alt="梶屋俊一さん" />
+        <div class="content testimonial-content">
+          <div class="testimonial-copy">
+            <p class="testimonial-badge">● 株式会社AIRSTAY 梶屋俊一さん（140以上の民泊運営）</p>
+            <p class="testimonial-headline">
+              4〜5時間の作業が<mark>一瞬</mark>に。<br>
+              外注費は<mark>月10万円→0円</mark>。
+            </p>
+            <div class="testimonial-body">
+              <p>Claude Codeでツール開発ができることは知っていましたが、自分のPCでの環境構築・プロンプト・外部連携・公開までの進め方が分かっていませんでした。</p>
+              <p><strong>民泊運営の価格調整業務を題材に、実際の価格調整ツールを開発。</strong>140件の物件確認に4〜5時間かかっていた作業を、一瞬で実行できるレベルまで改善できました。</p>
+              <p><strong>初心者にも分かる伴走で、学びながら実務成果まで出せました。</strong></p>
+            </div>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>46</span></footer>
+      </section>
+      <section class="slide" data-slide="47">
+        <header class="slide-header"><h2 class="slide-title">実績</h2></header>
+        <div class="slide-main">
+<div class="reveal-content">
+          <p class="reveal-main" style="font-size:170px;">100<span style="font-size:80px;">%</span></p>
+          <p class="reveal-sub" style="margin-top:20px;font-size:48px;color:var(--primary);font-weight:900;">完成率100%を継続中</p>
+          <p class="reveal-sub" style="margin-top:16px;font-size:30px;">受講された方は、ご自分のツールを完成させています。<br>※ 完成を保証するものではなく、これまでの実績としてお伝えしています。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>47</span></footer>
+      </section>
+      <section class="slide" data-slide="48">
+        <header class="slide-header"><h2 class="slide-title">講師紹介</h2></header>
+        <div class="slide-main">
+
+        <div class="content profile-content">
+          <div class="profile-main">
+            <div class="profile-photo-wrap">
+              <img class="profile-photo" src="./assets/shimizu-profile.png" alt="清水勝紀" />
+            </div>
+            <div class="profile-text">
+              <h2>清水勝紀</h2>
+              <p class="profile-story">
+                <em>大手企業</em>で数百万人が使うシステムを開発したエンジニア。<br>
+                文系から独学で転身し、<em>エンジニア歴5年</em>。<br>
+                現在は<em>AI顧問</em>として企業を支援し、1日8時間Claude Codeを使い込む実践者。<br>
+                Claude Codeで<em>50以上のツールを開発</em>。「実務で使えないツールは不要」が信条。<br>
+                経営者コミュニティや大学などで<em>AIセミナーを多数開催</em>。<br>
+                独学1000時間で壁にぶつかった経験があるからこそ、できない人の気持ちがわかる。
+              </p>
+              <div class="profile-tags">
+                <span class="tag-label">得意領域</span>
+                <span class="tag">Web開発</span>
+                <span class="tag">Excel / スプレッドシート</span>
+                <span class="tag">セキュリティ対策</span>
+              </div>
+            </div>
+          </div>
+          <div class="profile-stats" style="grid-template-columns:repeat(2,1fr);max-width:1040px;width:100%;align-self:center;">
+            <div class="stat-card">
+              <span class="stat-num">100件</span>
+              <span class="stat-label">Claude Code関連の相談実績</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">1,000名+</span>
+              <span class="stat-label">セミナー参加者</span>
+            </div>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>48</span></footer>
+      </section>
+      <section class="slide" data-slide="49">
+        <header class="slide-header"><h2 class="slide-title">講師紹介</h2></header>
+        <div class="slide-main">
+
+        <div class="content profile-content">
+          <div class="profile-main">
+            <div class="profile-photo-wrap">
+              <img class="profile-photo" src="./assets/matsunaga-profile.png" alt="松永勇樹" />
+            </div>
+            <div class="profile-text">
+              <h2>松永勇樹</h2>
+              <p class="profile-story">
+                <em>300名以上</em>にサイト制作を指導してきたWeb制作の専門家。<br>
+                <em>Web講座の事業責任者</em>を務めた経験を持つ。<br>
+                オンラインコミュニティを運営し、セミナー登壇も多数。<br>
+                「ひとり社長サロン」では<em>マーケティングを担当</em>。<br>
+                サイト制作からWeb集客、外注の効率化まで、<br>
+                成果につながる仕組みづくりを伴走する。
+              </p>
+              <div class="profile-tags">
+                <span class="tag-label">得意領域</span>
+                <span class="tag">サイト制作</span>
+                <span class="tag">Web集客</span>
+                <span class="tag">外注の効率化</span>
+              </div>
+            </div>
+          </div>
+          <div class="profile-stats" style="grid-template-columns:repeat(2,1fr);max-width:1040px;width:100%;align-self:center;">
+            <div class="stat-card">
+              <span class="stat-num">300名+</span>
+              <span class="stat-label">サイト制作の指導実績</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-num">多数</span>
+              <span class="stat-label">セミナー登壇実績</span>
+            </div>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>49</span></footer>
+      </section>
+      <section class="slide" data-slide="50">
+        <header class="slide-header"><h2 class="slide-title">料金のご案内</h2></header>
+        <div class="slide-main">
+<div class="reveal-content">
+          <p class="reveal-main" style="font-size:72px;">講座の料金</p>
+          <p style="font-size:170px;font-weight:900;color:var(--primary);line-height:1;margin-top:24px;">29.8<span style="font-size:60px;">万円</span></p>
+          <p class="reveal-sub" style="margin-top:20px;">ツールが完成するまで伴走します。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>50</span></footer>
+      </section>
+      <section class="slide checklist-slide" data-slide="51">
+        <header class="slide-header"><h2 class="slide-title">お申込みの流れ</h2></header>
+        <div class="slide-main">
+
+        <div class="content checklist-content">
+          <ul class="checklist" style="gap:8px;margin-top:16px;max-width:1340px;">
+            <li style="padding:16px 30px;font-size:28px;"><span class="check-icon">1</span><strong>リッチメニューの「伴走支援サービスに申し込む」をタップ</strong></li>
+            <li style="padding:16px 30px;font-size:28px;"><span class="check-icon">2</span><strong>お申し込みフォームに回答</strong></li>
+            <li style="padding:16px 30px;font-size:28px;"><span class="check-icon">3</span><strong>ご登録のメールアドレス宛に決済情報（Stripe・銀行振込）をお送りします</strong></li>
+            <li style="padding:16px 30px;font-size:28px;"><span class="check-icon">4</span><strong>ご決済</strong></li>
+            <li style="padding:16px 30px;font-size:28px;"><span class="check-icon">5</span><strong>受講開始</strong></li>
+          </ul>
+          <p class="insight" style="margin-top:16px;">ご決済後は専用グループ（Slack または LINE）へご招待し、初回メンタリングの日程調整を行います。</p>
+          <p style="margin-top:8px;font-size:20px;color:var(--muted);font-weight:700;">ご不明な点がございましたら、お気軽にご質問ください。</p>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>51</span></footer>
+      </section>
+      <section class="slide" data-slide="52">
+        <header class="slide-header"></header>
+        <div class="slide-main">
+<div class="content qr-content qr-content-centered">
+          <h2>LINEで申し込み・相談</h2>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:18px;">
+            <img class="qr-image" src="./assets/line-qr.png" alt="LINE QRコード" />
+            <p style="font-size:30px;font-weight:900;color:var(--primary);">お申し込みフォーム</p>
+          </div>
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>52</span></footer>
+      </section>
+      <section class="slide cta-slide" data-slide="53">
+        <header class="slide-header"></header>
+        <div class="slide-main">
+<div class="cta-content">
+          <h2>AIの力で<br>自分にしかできない仕事を</h2>
+          <p class="cta-desc">足りなかったのは、才能ではなく「環境」。<br>——今日この場が、その環境です。</p>
+        </div>
+        </div>
+        <footer class="slide-footer dark-footer"><span>ClaudeCodeセットアップセミナー</span><span>53</span></footer>
+      </section>
+      <section class="slide" data-slide="54">
+        <header class="slide-header"></header>
+        <div class="slide-main">
+<div class="content qr-content qr-content-centered">
+          <h2>質疑応答タイム</h2>
+          <img class="qr-image" src="./assets/line-qr.png" alt="LINE QRコード" />
+        </div>
+        </div>
+        <footer class="slide-footer"><span>ClaudeCodeセットアップセミナー</span><span>54</span></footer>
+      </section>
+      <section class="slide quote-slide" data-slide="55">
+        <header class="slide-header"></header>
+        <div class="slide-main">
+<div class="quote-content">
+          <blockquote>講座にご興味のある方は、<br>このままお残りください</blockquote>
+          <p class="attribution" style="font-size:38px;color:rgba(255,255,255,0.85);font-weight:700;margin-top:32px;">それ以外の方は、ここでご退出いただいて大丈夫です。<br>本日はご参加いただき、ありがとうございました。</p>
+        </div>
+        </div>
+        <footer class="slide-footer dark-footer"><span>ClaudeCodeセットアップセミナー</span><span>55</span></footer>
+      </section>
+    </main>
+    <script src="./script.js"></script>
+  </body>
+</html>
